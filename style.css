@@ -1,0 +1,1320 @@
+
+/* GLOBAL SETTINGS*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #061b19;
+    color: #244b45;
+    line-height: 1.5;
+    padding: 16px 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* MAIN APP CONTAINER */
+
+.app-shell {
+    width: 94%;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    border-radius: 20px;
+    border: 1px solid #176b5b;
+
+    background-color: #c9f0ef;
+
+    box-shadow: 0 12px 35px rgba(0, 50, 40, 0.25);
+
+    transition: box-shadow 0.3s ease;
+}
+/*HEADER */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    padding: 26px 80px 22px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(40,190,150,0.25),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 30%,
+            rgba(40,190,150,0.22),
+            transparent 25%
+        ),
+        linear-gradient(
+            120deg,
+            #004b40,
+            #00715c,
+            #00483e
+        );
+}
+
+.header-decoration {
+    position: absolute;
+    top: 50%;
+    font-size: 64px;
+    line-height: 1;
+    opacity: 0.45;
+    filter: hue-rotate(35deg);
+    pointer-events: none;
+}
+
+.header-decoration.left {
+    left: 14px;
+    transform: translateY(-50%) rotate(-20deg);
+}
+
+.header-decoration.right {
+    right: 14px;
+    transform: translateY(-50%) rotate(25deg) scaleX(-1);
+}
+
+.header h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.header p {
+    position: relative;
+    z-index: 2;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0f8f0;
+}
+
+.project-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 16px;
+    border: 1px solid #a6e5d5;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+
+/* MAIN CONTENT*/
+
+.container {
+    padding: 18px 5% 10px;
+
+    background:
+        radial-gradient(
+            circle at 5% 20%,
+            rgba(255,255,255,0.55),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #b9eeee,
+            #d8f5f2,
+            #b7e9e7
+        );
+}
+
+/* MAIN SECTION CARDS */
+
+section {
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    padding: 20px;
+    margin-bottom: 16px;
+
+    border: 1px solid #d7eeee;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 9px rgba(0, 70, 65, 0.09);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* SECTION HOVER EFFECT */
+
+section:hover {
+    transform: translateY(-2px);
+
+    border-color: #a9dfd0;
+
+    box-shadow: 0 6px 16px rgba(0, 70, 65, 0.13);
+}
+
+section h2 {
+    color: #08775f;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+section h3 {
+    color: #22584e;
+}
+
+.description {
+    color: #607b7c;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+
+/*SECTION HEADINGS AND ICONS */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.section-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #dff7ee;
+    color: #07896c;
+    font-size: 24px;
+}
+
+.small-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #dff7ee;
+    color: #0a9a79;
+    font-size: 22px;
+}
+
+
+/* DNA INPUT SECTION */
+
+.input-section {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+}
+
+.section-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.section-content h2 {
+    margin-bottom: 3px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 85px;
+    display: block;
+    margin-top: 9px;
+    padding: 10px 12px;
+
+    border: 1px solid #c8dada;
+    border-radius: 7px;
+
+    outline: none;
+    resize: vertical;
+
+    background: #f7faf9;
+    font-family: monospace;
+    font-size: 13px;
+    color: #345b56;
+}
+
+textarea:focus {
+    border-color: #07966b;
+    box-shadow: 0 0 4px rgba(7,150,107,0.3);
+}
+
+textarea::placeholder {
+    color: #8b9e9f;
+}
+
+.input-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+
+    color: #607b7c;
+    font-size: 11px;
+}
+
+.note {
+    margin-top: 7px;
+    color: #587574;
+    font-size: 12px;
+}
+
+.message {
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #eff9f5;
+}
+
+.message.error {
+    color: #a52a2a;
+    background: #fff0f0;
+}
+
+.message.success {
+    color: #08775f;
+    background: #e3f7ed;
+}
+
+
+/* BUTTONS*/
+
+button {
+    display: inline-block;
+
+    background: linear-gradient(
+        120deg,
+        #07966b,
+        #087455
+    );
+
+    color: white;
+    border: none;
+
+    padding: 10px 17px;
+    margin-top: 10px;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+button:hover {
+    background: #075b45;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0,80,60,0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid #0a9a79;
+    outline-offset: 3px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.button-group button {
+    margin-right: 0;
+}
+
+#clear-btn,
+#sample-btn,
+.copy-btn {
+    background: #e0f4ed;
+    color: #08775f;
+    border: 1px solid #b8e4d4;
+}
+
+#clear-btn:hover,
+#sample-btn:hover,
+.copy-btn:hover {
+    background: #c8ecdf;
+}
+
+.copy-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+
+/* DNA ANALYSIS DASHBOARD */
+
+.result-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.result-card {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-height: 135px;
+    padding: 12px 6px;
+
+    text-align: center;
+
+    background: #e0f5ef;
+    border: 1px solid #d4eee5;
+    border-radius: 9px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,100,75,0.12);
+}
+
+.result-card h3 {
+    min-height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 6px 0 4px;
+
+    color: #22584e;
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+.result-card p {
+    margin: 3px 0;
+    color: #006b5a;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.result-card span {
+    margin-top: auto;
+    color: #5d7772;
+    font-size: 10px;
+}
+
+
+/* Dashboard icons */
+
+.card-icon {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+}
+
+.card-icon.total {
+    background: #0a8f6f;
+}
+
+.card-icon.types {
+    background: #7a5bb5;
+}
+
+.card-icon.ruler {
+    color: #398b55;
+    background: transparent;
+    font-size: 24px;
+    transform: rotate(-35deg);
+}
+
+.card-icon.gc {
+    background: #00a77b;
+}
+
+.card-icon.at {
+    background: #087dbb;
+}
+
+
+/*NUCLEOTIDE COMPOSITION */
+
+.nucleotide {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 10px 0;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid #e5eeee;
+}
+
+.base-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 13px;
+    color: #355d58;
+}
+
+.base-circle {
+    width: 26px;
+    height: 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    color: white;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.adenine {
+    background: #ffa51e;
+}
+
+.thymine {
+    background: #0783c5;
+}
+
+.guanine {
+    background: #35a64c;
+}
+
+.cytosine {
+    background: #9b59b6;
+}
+
+.count {
+    min-width: 65px;
+    padding: 5px 8px;
+
+    text-align: center;
+
+    background: #e2f5ef;
+    border-radius: 6px;
+
+    color: #08775f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* DNA INFORMATION*/
+
+.information-section {
+    overflow: hidden;
+}
+
+.information-section p,
+.information-section ul {
+    position: relative;
+    z-index: 1;
+
+    color: #405e5c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.information-section p {
+    margin-bottom: 9px;
+}
+
+.information-section h3 {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 6px;
+    padding: 5px 7px;
+
+    background: linear-gradient(
+        90deg,
+        #b7edda,
+        transparent
+    );
+
+    color: #08775f;
+    font-size: 14px;
+}
+
+.information-section ul {
+    padding-left: 20px;
+}
+
+.dna-decoration {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+
+    font-size: 56px;
+    opacity: 0.2;
+
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+
+/* DNA SEQUENCE TOOLS */
+
+.tools-section {
+    background: rgba(255,255,255,0.97);
+}
+
+.tools-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tool-card {
+    min-width: 0;
+    padding: 13px;
+
+    background: #f0faf6;
+    border: 1px solid #d1eee2;
+    border-radius: 9px;
+}
+
+.tool-card h3 {
+    color: #08775f;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.tool-card p {
+    color: #607b7c;
+    font-size: 12px;
+    min-height: 55px;
+}
+
+.tool-card textarea {
+    min-height: 75px;
+    font-size: 12px;
+}
+
+.tool-card label {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #355d58;
+}
+
+
+/*INPUTS AND SELECT CONTROLS */
+
+input[type="number"],
+select {
+    max-width: 100%;
+    padding: 8px 10px;
+
+    border: 1px solid #c8dada;
+    border-radius: 6px;
+
+    outline: none;
+
+    background: #f7faf9;
+    color: #345b56;
+    font-size: 13px;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: #07966b;
+    box-shadow: 0 0 4px rgba(7,150,107,0.2);
+}
+
+.gc-section label,
+.codon-section label,
+.orf-section label {
+    margin-right: 7px;
+    color: #355d58;
+    font-size: 13px;
+}
+
+
+/*  GC CONTENT VISUALIZATION*/
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-height: 230px;
+    margin-top: 15px;
+    padding: 10px;
+
+    background: #f3faf7;
+    border: 1px solid #dceee7;
+    border-radius: 9px;
+}
+
+#gc-chart {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 210px;
+}
+
+
+/* CODON ANALYSIS*/
+
+#codon-summary,
+#orf-summary {
+    margin: 12px 0;
+    padding: 9px 11px;
+
+    background: #eff9f5;
+    border-radius: 7px;
+
+    color: #355d58;
+    font-size: 12px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 12px;
+}
+
+thead {
+    background: #dff5eb;
+    color: #08775f;
+}
+
+th,
+td {
+    padding: 10px 9px;
+    border: 1px solid #dcebe5;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #f2faf6;
+}
+
+tbody tr:hover {
+    background: #e4f6ed;
+}
+
+
+/*ORF DETECTION */
+
+.orf-section {
+    overflow: hidden;
+}
+
+.orf-section table {
+    min-width: 600px;
+}
+
+.orf-section td:last-child {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+
+/*  DOWNLOAD RESULT*/
+
+.download-section {
+    background: linear-gradient(
+        120deg,
+        #f0faf6,
+        #e2f5ed
+    );
+
+    border: 1px solid #b9e5d5;
+}
+
+.download-section h2 {
+    margin-bottom: 5px;
+}
+
+.download-section .button-group {
+    margin-top: 8px;
+}
+
+
+/* PROJECT FEATURES */
+
+.future-section {
+    border: 1px solid #a9e7d7;
+    background: rgba(225,249,240,0.9);
+}
+
+.future-section h3 {
+    margin-bottom: 8px;
+    color: #08775f;
+    font-size: 16px;
+}
+
+.feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.feature-list span {
+    padding: 4px 8px;
+
+    background: #e1f5ed;
+    border-radius: 5px;
+
+    font-size: 12px;
+    color: #355d58;
+}
+
+
+/* FOOTER */
+
+.footer {
+    position: relative;
+    overflow: hidden;
+
+    padding: 18px 15px;
+    text-align: center;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 10% 30%,
+            rgba(45,180,140,0.2),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 90% 30%,
+            rgba(45,180,140,0.2),
+            transparent 20%
+        ),
+        linear-gradient(
+            120deg,
+            #00483e,
+            #006b57,
+            #00483e
+        );
+}
+
+.footer h3 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.footer p {
+    position: relative;
+    z-index: 1;
+
+    color: #d7f3e9;
+    font-size: 12px;
+}
+
+.footer .copy-right {
+    margin-top: 4px;
+    color: #a9d5c5;
+    font-size: 11px;
+}
+
+.footer-decoration {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    font-size: 40px;
+    opacity: 0.25;
+}
+
+
+/*RESPONSIVE DESIGN - TABLE */
+
+@media (max-width: 800px) {
+
+    .result-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tools-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/*RESPONSIVE DESIGN - MOBILE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px 0;
+    }
+
+    .app-shell {
+        width: 96%;
+        border-radius: 14px;
+    }
+
+    .header {
+        padding: 19px 55px 17px;
+    }
+
+    .header-decoration {
+        font-size: 44px;
+    }
+
+    .header-decoration.left {
+        left: 6px;
+    }
+
+    .header-decoration.right {
+        right: 6px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 12px 4%;
+    }
+
+    section {
+        padding: 14px;
+        margin-bottom: 11px;
+    }
+
+    .result-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tools-container {
+        grid-template-columns: 1fr;
+    }
+
+    .tool-card p {
+        min-height: auto;
+    }
+
+    .section-heading .section-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 20px;
+    }
+
+}
+
+
+/* RESPONSIVE DESIGN - SMALL */
+
+@media (max-width: 430px) {
+
+    .header h1 {
+        font-size: 19px;
+    }
+
+    .header p {
+        font-size: 10px;
+    }
+
+    .header-decoration {
+        font-size: 33px;
+    }
+
+    .input-section {
+        gap: 8px;
+    }
+
+    .input-section .section-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 19px;
+    }
+
+    .result-card {
+        min-height: 120px;
+    }
+
+    .result-card h3 {
+        font-size: 11px;
+    }
+
+    .result-card p {
+        font-size: 18px;
+    }
+
+    .button-group {
+        gap: 5px;
+    }
+
+    .button-group button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .input-info {
+        flex-direction: column;
+    }
+
+    .feature-list {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+
+/* VERY SMALL SCRE */
+
+@media (max-width: 300px) {
+
+    .result-container {
+        grid-template-columns: 1fr;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .header {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+
+/* DNA TRANSCRIPTION ANIMATION */
+
+#transcription-animation {
+    margin-top: 20px;
+    padding: 20px;
+    background: #edf8f4;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Transcription Status */
+
+#transcription-status {
+    color: #176b55;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* RNA Sequence Display */
+
+#transcription-steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Individual RNA Bases */
+
+.rna-base {
+    background: #c9e9f5;
+    color: #12658b;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    opacity: 0;
+    animation: rnaAppear 0.5s ease forwards;
+}
+
+/* RNA Animation */
+
+@keyframes rnaAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PROTEIN TRANSLATION ANIMATION */
+
+.translation-animation-section {
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.translation-animation-section h2 {
+    color: #176b55;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #607d76;
+    margin-bottom: 20px;
+}
+
+.translation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.translation-controls button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #176b55;
+    color: white;
+    cursor: pointer;
+}
+
+.translation-controls button:hover {
+    background: #0b493b;
+}
+
+#translation-status {
+    padding: 12px;
+    background: #edf8f4;
+    color: #176b55;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.animation-block {
+    margin-top: 22px;
+}
+
+.animation-block h3 {
+    color: #244b45;
+    margin-bottom: 15px;
+}
+
+.codon-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* CODON STYLING */
+
+.codon {
+    min-width: 65px;
+    padding: 13px 16px;
+    text-align: center;
+    font-family: monospace;
+    background: #e4f4ee;
+    border: 2px solid #b8dfcf;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #176b55;
+    transition: all 0.3s ease;
+}
+
+/* ACTIVE CODON */
+
+.codon.active {
+    background: #176b55;
+    color: white;
+    border-color: #08775f;
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(23, 107, 85, 0.3);
+}
+
+/* STOP CODON */
+
+.stop-codon {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 8px;
+    background: #ffe1e1;
+    color: #c62828;
+    border: 2px solid #c62828;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.codon.stop-codon {
+    background: #ffe4e4;
+    border-color: #f2aaaa;
+    color: #a52a2a;
+}
+
+.ribosome-area {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f5f4;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.ribosome {
+    width: 150px;
+    height: 75px;
+    border-radius: 50% 50% 35% 35%;
+    background: linear-gradient(135deg, #a8d8c4, #176b55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    transition: transform 0.5s ease;
+}
+
+.ribosome.moving {
+    animation: ribosomePulse 1s infinite alternate;
+}
+
+@keyframes ribosomePulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+.protein-chain {
+    min-height: 65px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    background: #f0f5f4;
+    border-radius: 12px;
+}
+
+.amino-acid {
+    padding: 12px;
+    background: #d9edff;
+    border: 2px solid #9cccf0;
+    border-radius: 50%;
+    color: #155d91;
+    font-weight: bold;
+    animation: aminoAppear 0.5s ease;
+}
+
+@keyframes aminoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.empty-chain {
+    color: #81928d;
+}
+
+#animation-result {
+    margin-top: 18px;
+    color: #176b55;
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+
+    .translation-animation-section {
+        padding: 14px;
+    }
+
+    .translation-controls button {
+        flex: 1;
+    }
+
+    .codon-track {
+        gap: 7px;
+    }
+
+    .codon {
+        min-width: 52px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .protein-chain {
+        gap: 7px;
+        padding: 10px;
+    }
+}

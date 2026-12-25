@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Charcter encoding -->
+    <meta charset="UTF-8">
+    <!-- Resposive website settings -->
+    <meta name="viewport" 
+           content="width=device-width, initial-scale=1.0">
+           <!-- Website title -->
+    <title>DNA Sequence Analyzer</title>
+
+    <!-- Connect external CSS file-->
+     <link rel="stylesheet" href="style.css">
+     <!--External javaScript-->
+     
+</head>
+<body>
+    <div class="app-shell">
+        
+    <!--                 HEADER                  -->
+
+    <header class="header">
+         <div class="header-decoration left">🧬</div>
+        <div  class="header-decoration right">🧬</div>  
+
+        <h1>DNA Sequence Analyzer</h1>
+        <p>
+            A Bioinformatics Tool for DNA Sequence Analysis
+        </p>
+        <span class="project-label">
+            Biotechnology | Bioinformatics
+
+        </span>
+    </header> 
+    
+    <!--                MAIN CONTENT            -->
+
+    <main class="container">
+
+        <!--      DNA INPUT SECTION        -->
+
+        <section class="input-section">
+            <div class="section-icon">🧬</div>
+            <div class="section-content">
+
+                <h2>Enter DNA Sequence</h2>
+            <p class="description">
+                Enter your DNA sequence using
+                Adenine (A), Thymine (T),
+                Guanine (G) and Cytosine (C).
+            </p>
+
+            <!-- DNA sequence input area -->
+             <textarea
+                    id="dna-sequence"
+                    placeholder="Example: ATGCGTACGTAGCTAG..."
+                    spellcheck="false">
+                </textarea>
+                <!-- Input information -->
+
+                <div class="input-info">
+
+                    <span id="input-length">
+                        0 nucleotides
+                    </span>
+
+                    <span>
+                        Valid bases: A, T, G, C
+                    </span>
+
+                </div>
+
+
+           
+            <!-- Analyze button (visual only in phase 1)-->
+
+          <div class="button-group">
+
+                    <button
+                        type="button"
+                        id="analyze-btn">
+                        🔍 Analyze Sequence
+                    </button>
+
+                    <button
+                        type="button"
+                        id="sample-btn">
+                        Load Sample
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-btn">
+                        Clear Sequence
+                    </button>
+
+                </div>
+
+                <!-- Validation message -->
+
+                <p
+                    id="message"
+                    class="note"
+                    role="status"
+                    aria-live="polite">
+
+                    ⓘ Only A, T, G and C are valid DNA nitrogenous bases.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    
+
+  
+        <!--            DNA ANALYSIS DASHBOARD           -->
+        <section class="result-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">▥</div>
+
+                    <div>
+                        <h2>DNA Analysis Dashboard</h2>
+
+                        <p class="description">
+                            Overview of the DNA sequence analysis results.
+                        </p>
+                    </div>
+
+                </div>
+           
+        
+        
+
+            <div class="result-container">
+
+                <!--   Total nitrogenous bases   -->
+
+                 <div class="result-card">
+
+                    <h3>Total Nitrogenous Bases</h3>
+
+                    <p id="total-bases">--</p>
+
+                    <span>Total base count</span>
+
+                </div>
+                
+                <!-- Different nitrogenous bases -->
+
+                <div class="result-card">
+
+                    <h3>Different Nitrogenous Bases</h3>
+
+                    <p id="unique-bases">-- / 4</p>
+
+                    <span>Unique base types</span>
+
+                </div>
+
+                <!--     DNA sequence length     -->
+
+                <div class="result-card">
+
+                    <div class="card-icon ruler">▰</div>
+
+                    <h3>Sequence Length</h3>
+
+                    <p id="sequence-length">-- nt</p>
+
+                    <span>Total nucleotides</span>
+
+                </div>
+                  
+
+                <!-- GC percentage    -->
+
+                 <div class="result-card">
+
+                    <div class="card-icon gc">GC</div>
+
+                    <h3>GC Content</h3>
+
+                    <p id="gc-content">-- %</p>
+
+                    <span>Guanine + Cytosine</span>
+
+                </div>
+
+
+                <!-- AT percentage    -->
+
+                 <div class="result-card">
+
+                    <div class="card-icon at">AT</div>
+
+                    <h3>AT Content</h3>
+
+                    <p id="at-content">-- %</p>
+
+                    <span>Adenine + Thymine</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!--           NUCLEOTIDE COMPOSITION          -->
+                   <section class="composition-section">
+
+            <div class="section-heading">
+
+                <div class="small-icon">◕</div>
+
+                <div>
+
+                    <h2>Nitrogenous Base Composition</h2>
+
+                    <p class="description">
+                        Individual count of each nitrogenous base.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        
+            <!-- Adenine Count -->  
+                <div class="nucleotide">
+
+                <div class="base-name">
+
+                    <span class="base-circle adenine">A</span>
+
+                    <span>Adenine</span>
+
+                </div>
+
+                <span class="count" id="count-a">---</span>
+
+            </div>
+
+
+            <!-- Thymine count  -->
+             <div class="nucleotide">
+
+                <div class="base-name">
+
+                    <span class="base-circle thymine">T</span>
+
+                    <span>Thymine</span>
+
+                </div>
+
+                <span class="count" id="count-t">---</span>
+
+            </div>
+
+
+            <!-- Guanine count  -->
+
+             <div class="nucleotide">
+
+                <div class="base-name">
+
+                    <span class="base-circle guanine">G</span>
+
+                    <span>Guanine</span>
+
+                </div>
+
+                <span class="count" id="count-g">---</span>
+
+            </div>
+
+
+            <!-- Cytosine count  -->
+
+             <div class="nucleotide">
+
+                <div class="base-name">
+
+                    <span class="base-circle cytosine">C</span>
+
+                    <span>Cytosine</span>
+
+                </div>
+
+                <span class="count" id="count-c">---</span>
+
+            </div>
+
+            
+
+        </section>
+
+        <!--        DNA INFORMATION        -->
+
+                <section class="information-section">
+
+            <div class="section-heading">
+
+                <div class="small-icon bulb">♧</div>
+
+                <h2>About DNA Sequence Analysis</h2>
+
+            </div>
+       
+
+                    <p>
+                        DNA sequence analysis is the process of examining
+                        the nucleotide sequence of DNA to understand its
+                        composition and biological characteristics.
+                    </p>
+
+
+                    <h3>Four Nitrogenous Bases</h3>
+
+                    <ul>
+                        <li>Adenine (A) – Purine</li>
+                        <li>Thymine (T) – Pyrimidine</li>
+                        <li>Guanine (G) – Purine</li>
+                        <li>Cytosine (C) – Pyrimidine</li>
+                    </ul>
+
+                    <div class="dna-decoration">🧬</div>
+
+                </section>
+                <!-- DNA TOOLS-->
+
+                 <section class="tools-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">⚙</div>
+
+                <div>
+
+                    <h2>DNA Sequence Tools</h2>
+
+                    <p class="description">
+                        Generate complementary DNA, RNA and protein sequences.
+                    </p>
+
+                </div>
+
+            </div>
+
+             <div class="tools-container">
+
+
+                <!-- Complementary DNA -->
+
+                <div class="tool-card">
+
+                    <h3>Complementary DNA</h3>
+
+                    <p>
+                        Generate the complementary DNA strand
+                        using A-T and G-C base pairing.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="complement-btn">
+                        Generate Complement
+                    </button>
+
+                    <textarea
+                        id="complement-output"
+                        placeholder="Complementary DNA will appear here..."
+                        readonly>
+                    </textarea>
+
+                    <button
+                        type="button"
+                        class="copy-btn"
+                        data-copy="complement-output">
+                        Copy Result
+                    </button>
+
+                </div>
+
+                <!-- DNA Transcription -->
+
+                <div class="tool-card">
+
+                    <h3>DNA Transcription</h3>
+
+                    <p>
+                        Convert the coding DNA strand into RNA
+                        by replacing Thymine (T) with Uracil (U).
+                    </p>
+
+                    <button
+                        type="button"
+                        id="transcribe-btn">
+                        Transcribe DNA to RNA
+                    </button>
+
+                    <textarea
+                        id="rna-output"
+                        placeholder="RNA sequence will appear here..."
+                        readonly>
+                    </textarea>
+
+                    <button
+                        type="button"
+                        class="copy-btn"
+                        data-copy="rna-output">
+                        Copy Result
+                    </button>
+
+                </div>
+
+<div id="transcription-animation" class="transcription-animation">
+    <p id="transcription-status">
+        Ready to start transcription...
+    </p>
+    <div id="transcription-steps"></div>
+</div>
+
+
+
+
+
+                <!-- Protein Translation -->
+
+                <div class="tool-card">
+
+                    <h3>Protein Translation</h3>
+
+                    <p>
+                        Translate RNA codons into amino acids
+                        using the standard genetic code.
+                    </p>
+
+                    <label for="reading-frame">
+                        Select Reading Frame:
+                    </label>
+
+                    <select id="reading-frame">
+
+                        <option value="0">Frame 1 (+1)</option>
+
+                        <option value="1">Frame 2 (+2)</option>
+
+                        <option value="2">Frame 3 (+3)</option>
+
+                    </select>
+
+                    <button
+                        type="button"
+                        id="translate-btn">
+                        Translate Protein
+                    </button>
+
+                    <textarea
+                        id="protein-output"
+                        placeholder="Protein sequence will appear here..."
+                        readonly>
+                    </textarea>
+
+                    <button
+                        type="button"
+                        class="copy-btn"
+                        data-copy="protein-output">
+                        Copy Result
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- PROTEIN TRANSLATION ANIMATION -->
+<section class="translation-animation-section">
+
+    <h2>🧬 Protein Translation Animation</h2>
+
+    <p class="section-description">
+        Watch how mRNA codons are translated into an amino acid chain.
+    </p>
+
+    <div class="translation-controls">
+        <button id="start-animation">
+            ▶ Start Animation
+        </button>
+
+        <button id="pause-animation">
+            ⏸ Pause
+        </button>
+
+        <button id="reset-animation">
+            ↻ Reset
+        </button>
+    </div>
+
+    <div id="translation-status">
+        Ready to translate...
+    </div>
+
+    <!-- mRNA CODONS -->
+    <div class="animation-block">
+        <h3>1. mRNA Sequence</h3>
+        <div id="mrna-codons" class="codon-track">
+    <!-- Codons will be generated dynamically by JavaScript -->
+</div>
+    </div>
+
+    <!-- RIBOSOME -->
+    <div class="animation-block">
+        <h3>2. Ribosome</h3>
+        <div class="ribosome-area">
+            <div class="ribosome">
+                <span>RIBOSOME</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROTEIN CHAIN -->
+    <div class="animation-block">
+        <h3>3. Growing Protein Chain</h3>
+        <div id="protein-chain" class="protein-chain">
+            <span class="empty-chain">Amino acids will appear here...</span>
+        </div>
+    </div>
+
+    <div id="animation-result"></div>
+
+</section>
+
+
+        <!-- GC VISUALIZATION-->
+         <section class="gc-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">▥</div>
+
+                <div>
+
+                    <h2>GC Content Visualization</h2>
+
+                    <p class="description">
+                        Visualize GC content across different DNA sequence windows.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <label for="window-size">
+                Window Size (nucleotides):
+            </label>
+
+            <input
+                type="number"
+                id="window-size"
+                value="20"
+                min="5">
+
+            <button
+                type="button"
+                id="gc-chart-btn">
+                Generate GC Profile
+            </button>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="gc-chart"
+                    aria-label="GC content visualization">
+                </canvas>
+
+            </div>
+
+            <p id="chart-message" class="note">
+                GC visualization will appear here after analysis.
+            </p>
+
+        </section>
+
+        <!--CODON ANALYSIS-->
+
+        <section class="codon-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">▦</div>
+
+                <div>
+
+                    <h2>Codon Analysis</h2>
+
+                    <p class="description">
+                        Identify codons and their corresponding amino acids.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <label for="codon-frame">
+                Select Reading Frame:
+            </label>
+
+            <select id="codon-frame">
+
+                <option value="0">Frame 1 (+1)</option>
+
+                <option value="1">Frame 2 (+2)</option>
+
+                <option value="2">Frame 3 (+3)</option>
+
+            </select>
+
+            <button
+                type="button"
+                id="codon-btn">
+                Analyze Codons
+            </button>
+
+            <div id="codon-summary">
+                Codon analysis results will appear here.
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Codon</th>
+                            <th>Count</th>
+                            <th>Amino Acid</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="codon-table">
+
+                        <tr>
+                            <td colspan="3">
+                                No analysis performed yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!--ORF DETECTION-->
+
+        <section class="orf-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">⌕</div>
+
+                <div>
+
+                    <h2>Open Reading Frame (ORF) Detection</h2>
+
+                    <p class="description">
+                        Identify candidate coding regions in DNA sequences.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <label for="orf-strand">
+                Select DNA Strand:
+            </label>
+
+            <select id="orf-strand">
+
+                <option value="both">
+                    Both Strands
+                </option>
+
+                <option value="forward">
+                    Forward Strand
+                </option>
+
+                <option value="reverse">
+                    Reverse Complement
+                </option>
+
+            </select>
+
+            <button
+                type="button"
+                id="orf-btn">
+                Find ORFs
+            </button>
+
+            <p id="orf-summary">
+                ORF results will appear here.
+            </p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Strand</th>
+
+                            <th>Frame</th>
+
+                            <th>Start</th>
+
+                            <th>End</th>
+
+                            <th>Length (nt)</th>
+
+                            <th>Protein</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="orf-table">
+
+                        <tr>
+
+                            <td colspan="6">
+                                No ORFs detected yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        <!--DOWNLOAD RESULTS-->
+        <section class="download-section">
+
+            <h2>Download Analysis Results</h2>
+
+            <p class="description">
+                Export your DNA sequence analysis results for future reference.
+            </p>
+
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    id="download-txt">
+                    Download Report (.txt)
+                </button>
+
+                <button
+                    type="button"
+                    id="download-csv">
+                    Download Counts (.csv)
+                </button>
+
+            </div>
+
+        </section>
+
+        <!--           PROJECT FEATURES          -->
+
+        <section class="future-section">
+
+            <h3>⭐ Project Features</h3>
+
+            <div class="feature-list">
+
+                <span>✓ Automatic DNA sequence analysis</span>
+
+                <span>✓ Nucleotide composition</span>
+
+                <span>✓ GC and AT content</span>
+
+                <span>✓ Complementary DNA sequence</span>
+
+                <span>✓ DNA transcription</span>
+
+                <span>✓ Protein translation</span>
+
+                <span>✓ GC visualization</span>
+
+                <span>✓ Codon analysis</span>
+
+                <span>✓ ORF detection</span>
+
+                <span>✓ Downloadable results</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+      
+    
+    <!--          FOOTER            -->
+    
+     <footer class="footer">
+
+        <div class="footer-decoration">🧬</div>
+
+        <h3>DNA Sequence Analyzer</h3>
+
+        <p>
+            Developed as a Biotechnology and Bioinformatics learning project.
+        </p>
+
+        <p class="copy-right">
+            HTML5 | CSS3 | JavaScript
+        </p>
+
+    </footer>
+
+
+
+     
+    </div>
+   
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+
+</html>
